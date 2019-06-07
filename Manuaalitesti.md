@@ -1,8 +1,18 @@
-# Naksun testaus manuaalisesti
+# Naksun testaus manuaalisesti (ns smoke test)
 
 Ota CI:ltä buildi jota haluat testata. Kopioi se USB-tikulle (sekä Linux että Windows-versio)
 
-# Testauksen aloitus
+*HUOM:* testaus tehdään sekä Linux että Windows versioille.
+
+Windows-kone:
+- Windows 10
+- Mielellään 2 interfacea (verkkoadapterin valinnan testaus)
+
+Linux-kone:
+- Ubuntu 18.04 tai tuoreempi
+- Mielellään 2 interfacea (verkkoadapterin valinnan testaus)
+
+## Testauksen aloitus
 
 - Tarkista että käyttäjän kotihakemistosta löytyy `ktp` ja `ktp-jako` hakemistot
 - Kopio `naksu.exe` työpöydälle
@@ -16,17 +26,17 @@ Tarkista että kotihakemistoon luodaan `naksu.ini`. Ini-tiedostossa on naksun pe
 - Muuta kieliasetus ja muita asetuksia. Tarkista että naksu tallettaa muutokset ini-tiedostoon (naksua ei tarvitse käynnistää uudelleen)
 - Palauta kieli suomeksi
 
-# Kielistys
+## Kielistys
 
 Käy läpi kielistykset:
 - Valitse jokainen kieli ja tarkista että käyttöliittymäelementtien kieli vastaa valittua kieltä
 
-# Virtuaalinen siirtotikku
+## Virtuaalinen siirtotikku
  
 Paina "Avaa virtuaalinen siirto-tikku" -nappia
 - Tiedostonhallinta aukeaa `ktp-jako` kansioon
 
-# Toiminta ilman verkkoa
+## Toiminta ilman verkkoa
 
 Ota verkkopiuha irti ja tarkista esim selaimella että verkkoon ei pääse
 
@@ -36,7 +46,7 @@ Kytke verkko takaisin
 
 - Asenna ja päivitä palvelin nappi on nyt klikkattavissa
 
-# Tyhjennysoperaatiot
+## Tyhjennysoperaatiot
 
 Paina "Poista kokeet" ja valitse kyllä
 - Käyttöliittymän valinnat menevät harmaaksi
@@ -46,7 +56,7 @@ Paina "Poista palvelin" ja valitse kyllä
 - Käyttöliittymän valinnat menevät harmaaksi
 - Odota että operaatio valmistuu
 
-# Asennus
+## Asennus
 
 Paina "Abitti-kone" nappia "Asenna tai päivitä palvelin" otsikon alta
 - (Optionaalinen) Naksu varoittaa että levytilasi on loppumassa jos tilaa on alle 50GB
@@ -59,7 +69,7 @@ Paina "Abitti-kone" nappia "Asenna tai päivitä palvelin" otsikon alta
 - Tarkista että Naksu näyttää KTP:n versionumeron naksun käyttöliittymän yläreunassa
 - Sulje naksu
 
-# ktp ja ktp-jako hakemistot 
+## ktp ja ktp-jako hakemistot 
 
 - Nimeä `ktp` ja `ktp-jako` uudelleen, esim `ktp.old` ja `ktp-jako.old`
 - Käynnistä naksu
@@ -70,7 +80,7 @@ Paina "Abitti-kone" nappia "Asenna tai päivitä palvelin" otsikon alta
 - Sammuta naksu
 - Poista luodut `ktp` ja `ktp-jako` hakemistot, ja nimeä vanhat hakemistot takaisin
 
-# Terminaalin käsittely
+## Terminaalin käsittely
 
 Käynnistä naksu komentoriviltä
 - Avaa terminaali
@@ -80,7 +90,7 @@ Käynnistä naksu komentoriviltä
 - Tarkista että vagrantin tulosteet tulevat terminaaliin josta käynnistit naksun
 - Sammuta Abitti-palvelin sammuta-optiosta (HUOM: ei ikkunan sulkuikonista)
 
-# Verkkoadapterin valinta
+## Verkkoadapterin valinta
 
 Tarkista verkkoadapterin automaattinen valinta:
 - Varmista että koneessa on kaksi verkko-interfacea
@@ -90,7 +100,7 @@ Tarkista verkkoadapterin automaattinen valinta:
 l- Valitse yksi tietty interface
 - Käynnistä Abitti-palvelin, tarkista että Vagrant valitsee interfacen automaattisesti. Avaa virtualboxin asetukset Machine -> Settings, Network -> Name. Sammuta palvelin ikkunan yläreunasta (Power off)
 
-# Virtuaalikoneen adapterityypin valinta (virtio vs joku muu)
+## Virtuaalikoneen adapterityypin valinta (virtio vs joku muu)
 
 Tarkista virtuaalikoneen adapterin valinta:
 - Avaa hallintaliittymä (jollei jo auki)
@@ -99,7 +109,7 @@ Tarkista virtuaalikoneen adapterin valinta:
 - Tarkista että Virtualboxin Machine -> Settings, Network -> Advanced -> Adapter type on valitun tyyppinen
 - Sammuta palvelin ikkunan yläreunasta (Power off)
 
-# Muu spot-testaus
+## Muu spot-testaus
 
 Feature-testaus:
 - Testaa uutta toiminnallisuutta tarpeen mukaan
