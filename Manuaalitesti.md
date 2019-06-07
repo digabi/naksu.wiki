@@ -97,7 +97,7 @@ Tarkista verkkoadapterin automaattinen valinta:
 - Avaa hallintaliittymä (jollei jo auki)
 - Aseta verkkolaite-asetus arvoon `Valitse terminaalissa`
 - Käynnistä Abitti-palvelin, tarkista että terminaalissa Vagrant kysyy interfacea. Sammuta palvelin ikkunan yläreunasta (Power off)
-l- Valitse yksi tietty interface
+- Valitse yksi tietty interface
 - Käynnistä Abitti-palvelin, tarkista että Vagrant valitsee interfacen automaattisesti. Avaa virtualboxin asetukset Machine -> Settings, Network -> Name. Sammuta palvelin ikkunan yläreunasta (Power off)
 
 ## Virtuaalikoneen adapterityypin valinta (virtio vs joku muu)
