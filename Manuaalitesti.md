@@ -1,6 +1,6 @@
 # Naksun testaus manuaalisesti (ns smoke test)
 
-Ota CI:ltä buildi jota haluat testata. Kopioi se USB-tikulle (sekä Linux että Windows-versio)
+Ota CI:ltä buildi jota haluat testata tai käännä sellainen itse `make docker` komennolla. Kopioi käännetyt versiot USB-tikulle (sekä Linux että Windows-versio)
 
 *HUOM:* testaus tehdään sekä Linux että Windows versioille.
 
