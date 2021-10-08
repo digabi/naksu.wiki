@@ -9,7 +9,7 @@ Windows-kone:
 - Mielellään 2 interfacea (verkkoadapterin valinnan testaus)
 
 Linux-kone:
-- Ubuntu 18.04 tai tuoreempi
+- Ubuntu 20.04 tai tuoreempi
 - Mielellään 2 interfacea (verkkoadapterin valinnan testaus)
 
 ## Testauksen aloitus
@@ -18,7 +18,6 @@ Linux-kone:
 - Kopio `naksu.exe` työpöydälle
 - Poista käyttäjän kotihakemistosta `naksu.ini`
 - Käynnistä `naksu` tuplaklikkaamalla
-- Tarkista että taustalle aukeaa myös Naksun terminaali-ikkuna
 
 Tarkista että kotihakemistoon luodaan `naksu.ini`. Ini-tiedostossa on naksun perusasetukset.
 
@@ -33,8 +32,8 @@ Käy läpi kielistykset:
 
 ## Virtuaalinen siirtotikku
  
-Paina "Avaa virtuaalinen siirto-tikku" -nappia
-- Tiedostonhallinta aukeaa `ktp-jako` kansioon
+Paina "Avaa virtuaalinen siirtotikku" -nappia
+- Tiedostonhallinta aukeaa `~/ktp-jako` kansioon
 
 ## Toiminta ilman verkkoa
 
@@ -60,14 +59,18 @@ Paina "Poista palvelin" ja valitse kyllä
 
 Paina "Abitti-kone" nappia "Asenna tai päivitä palvelin" otsikon alta
 - (Optionaalinen) Naksu varoittaa että levytilasi on loppumassa jos tilaa on alle 50GB
-- Tarkista terminaalista että Vagrant alkaa asentaa ktp:tä (kestää noin 5-10 minuuttia)
-- Windows: Ensimmäisen asennuksen jälkeen terminaaliin voi tulla ohje "INFO: Palvelin käynnistys epäonnistui. Tämä on ...". Kuittaa naksun varoitusdialogi, ja paina "Käynnistä Abitti-palvelin"
 - Valitse käynnistysoptiot ensimmäinen ja ensimmäinen
 - Katso että palvelin käynnistyy
-- Terminaaliin saattaa tulla ssh-yhteysvirheitä vagrantilta - tämä on normaalia
-- Sammuta palvelin palvelimen yläreunan sammuta-optiolla (HUOM: ei ikkunan sulkunapilla)
+- Tarkista, että ikkunan ylänurkan X-nappi ei näytä Pause-vaihtoehtoa
+- Sammuta palvelin palvelimen yläreunan sammuta-optiolla (HUOM: ei ikkunan X-napilla)
 - Tarkista että Naksu näyttää KTP:n versionumeron naksun käyttöliittymän yläreunassa
 - Sulje naksu
+
+## Varmuuskopiointi
+
+- Ota virtuaalikoneen levystä varmuuskopio työpöydälle
+- Tarkista, että saat aikaiseksi ison tiedoston
+- Poista tiedosto
 
 ## ktp ja ktp-jako hakemistot 
 
@@ -76,7 +79,7 @@ Paina "Abitti-kone" nappia "Asenna tai päivitä palvelin" otsikon alta
 - Tarkista että "Käynnistä palvelin" on harmaana ja `Avaa virtuaalinen siirtotikku" antaa virheen klikatessa
 - Klikkaa hallintaominaisuudet
 - Asenna Abitti-palvelin
-- Tarkista että naksu luo uuden `ktp` ja `ktp-jako` hakemiston
+- Tarkista että naksu on luonut uudet `ktp` ja `ktp-jako` -hakemistot
 - Sammuta naksu
 - Poista luodut `ktp` ja `ktp-jako` hakemistot, ja nimeä vanhat hakemistot takaisin
 
@@ -85,29 +88,36 @@ Paina "Abitti-kone" nappia "Asenna tai päivitä palvelin" otsikon alta
 Käynnistä naksu komentoriviltä
 - Avaa terminaali
 - Mene työpöydälle minne asensit naksun
+- Varmista, että komentorivioptiot näkyvät:
+  - Windows: `naksu.exe /help`
+  - Linux: `./naksu --help`
 - Käynnistä `naksu` tai `naksu.exe`
-- Klikkaa käynnistä Abitti-palvelin nappia
-- Tarkista että vagrantin tulosteet tulevat terminaaliin josta käynnistit naksun
+- Klikkaa esim. käynnistä Abitti-palvelin nappia
+- Tarkista että Naksun tulosteet tulevat terminaaliin josta käynnistit naksun
 - Sammuta Abitti-palvelin sammuta-optiosta (HUOM: ei ikkunan sulkuikonista)
 
 ## Verkkoadapterin valinta
 
 Tarkista verkkoadapterin automaattinen valinta:
 - Varmista että koneessa on kaksi verkko-interfacea
-- Avaa hallintaliittymä (jollei jo auki)
-- Aseta verkkolaite-asetus arvoon `Valitse terminaalissa`
-- Käynnistä Abitti-palvelin, tarkista että terminaalissa Vagrant kysyy interfacea. Sammuta palvelin ikkunan yläreunasta (Power off)
-- Valitse yksi tietty interface
-- Käynnistä Abitti-palvelin, tarkista että Vagrant valitsee interfacen automaattisesti. Avaa virtualboxin asetukset Machine -> Settings, Network -> Name. Sammuta palvelin ikkunan yläreunasta (Power off)
+- Varmista, että koneen verkkointerfacet näkyvät valinnassa `Verkkolaite`
+- Valitse jokin arvo valintaan `Verkkolaite`
+- Käynnistä Abitti-palvelin ja jätä se jumittamaan grub-valikkoon (palvelin, varapalvelin, valvojan kone)
+- Klikkaa oikealla virtuaalikoneikkunan oikeasta alanurkasta verkkokuvaketta > Network Settings
+- Tarkista, että `Attached to: Bridged Adapter` ja `Name:` vastaa yllä tekemääsi valintaa
+- Sammuta Abitti-palvelin (ikkunan oikeasta ylänurkasta)
+- Vaihda jokin toinen arvo valintaan `Verkkolaite`, käynnistä palvelin ja varmista kuten yllä, että asetus on muuttunut virtuaalikoneessa
 
-## Virtuaalikoneen adapterityypin valinta (virtio vs joku muu)
+## Palvelimen verkkolaitteetn valinta (virtio vs joku muu)
 
-Tarkista virtuaalikoneen adapterin valinta:
+Tarkista palvelimen verkkolaitteen  valinta:
 - Avaa hallintaliittymä (jollei jo auki)
-- Valitse palvelimen verkkolaite dropdownista joku 825-alkuinen adapterin
-- Käynnistä abitti-palvelin
-- Tarkista että Virtualboxin Machine -> Settings, Network -> Advanced -> Adapter type on valitun tyyppinen
-- Sammuta palvelin ikkunan yläreunasta (Power off)
+- Valitse `Palvelimen verkkolaite` -dropdownista joku 825-alkuinen adapteri
+- Käynnistä Abitti-palvelin ja jätä se jumittamaan grub-valikkoon (palvelin, varapalvelin, valvojan kone)
+- Klikkaa oikealla virtuaalikoneikkunan oikeasta alanurkasta verkkokuvaketta > Network Settings > Advanced
+- Tarkista, että `Adapter Type` vastaa yllä tekemääsi valintaa
+- Sammuta Abitti-palvelin (ikkunan oikeasta ylänurkasta)
+- Vaihda jokin toinen arvo valintaan `Palvelimen verkkolaite`, käynnistä palvelin ja varmista kuten yllä, että asetus on muuttunut virtuaalikoneessa
 
 ## Muu spot-testaus
 
